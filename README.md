@@ -75,48 +75,42 @@ Prerequisites
 Installation & Setup
 
 1. Clone the repository,bash
-git clone 
-cd 
-Use code with caution.
-2. Create and activate a virtual environment (recommended):bash
+git clone https://github.com/gumosh1sandra/DataScienceCapstoneProject.git
+cd Smart_summary_AI
+
+2. Create and activate a virtual environment (recommended)bash
 python -m venv venv
 source venv/bin/activate        # On Windows: venv\Scripts\activate
 Use code with caution.
-3. Install dependencies:bash
+3. Install dependencies bash
 pip install -r requirements.txt
-Use code with caution.
-4. Run the application:bash
-# Update this command to match your app framework (e.g., Streamlit, Gradio, or Flask)
-streamlit run app/app.py
-Use code with caution.
+
+4. Run the application bash
+streamlit run app.py
 The application will automatically download and cache Gumosh/smartsummary-bart-cnn from the Hugging Face Hub on first launch.
 5. Reproducing Training & Evaluation (Optional):
-	• Open notebooks/SmartSummary_AI.ipynb in Google Colab or Jupyter Notebook with a GPU runtime enabled to reproduce the EDA, training, and test-set evaluation.
+	• Open notebooks/SmartSummary_AI.ipynb in Google Colab with a T4 runtime enabled to reproduce the EDA, training, and test-set evaluation.
 
 7. Limitations & Future Improvements
 
 
 Current Limitations
 
-1. 512-Token Input Truncation: Because max_input_length is set to 512 tokens while articles average ~747 tokens, key details near the end of long articles are truncated before the model processes them.
+1. 512-Token Input Truncation: Because max_input_length is set to 512 tokens while articles average 747 tokens, key details near the end of long articles are truncated before the model processes them.
 2. Paraphrasing vs. Lexical Overlap Metrics: Abstractive models rewrite sentences using synonyms; valid summaries with different phrasing are penalized by exact-match metrics like ROUGE and Token F1.
-3. Entity Mixing & Source Artifacts: On multi-event articles, abstractive models can occasionally merge details across paragraphs, while extractive baselines are sensitive to web-scraped metadata (e.g., "Byline / PUBLISHED" headers).
-
+3. Entity Mixing and Source Artifacts: On multi-event articles, abstractive models can occasionally merge details across paragraphs, while extractive baselines are sensitive to web-scraped metadata 
 Future Improvements
 
-• Long-Document Chunking / Long-Context Models: Implement sliding-window chunk summarization or migrate to long-context architectures (such as Longformer Encoder-Decoder / LED) to process full multi-page PDFs without truncation.
-• Semantic Evaluation Metrics: Incorporate embedding-based metrics like BERTScore alongside ROUGE to measure semantic similarity rather than purely lexical overlap.
-• Source Reference Highlighting: Map generated summary sentences back to the source document paragraphs using cosine similarity so users can verify facts directly in the original text.
+• Long-Document Chunking / Long-Context Models: Implement slidingwindow chunk summarization or migrate to longcontext architectures (such as Longformer Encoder-Decoder / LED) to process full multi-page PDFs without truncation.
+• Semantic Evaluation Metrics, Incorporate embedding-based metrics like BERTScore alongside ROUGE to measure semantic similarity rather than purely lexical overlap.
+• Source Reference Highlighting, Map generated summary sentences back to the source document paragraphs using cosine similarity so users can verify facts directly in the original text.
 
 8. Team Contributions
+   
+Gumoshabe Sandra  T5-small & BART-base fine-tuning, error analysis, and Hugging Face Hub deployment, model integration,Application UI/backend development hosting/deployment, and testing.
 
-• [Member 1 Name / GitHub Handle]: [e.g., Exploratory data analysis, outlier filtering, TF-IDF baseline implementation, T5-small & BART-base fine-tuning, error analysis, and Hugging Face Hub deployment.]
-• [Member 2 Name / GitHub Handle]: [e.g., Application UI/backend development, document parsing, model integration, hosting/deployment, and testing.]
+Keeya Tracy        Exploratory data analysis, outlier filtering, TF-IDF baseline implementation, Application UI/backend development, document parsing
 
-9. Sources & References
 
-1. Hermann, K. M., et al. (2015). Teaching Machines to Read and Comprehend. Advances in Neural Information Processing Systems (NeurIPS) — CNN/DailyMail Dataset.
-2. Lewis, M., et al. (2020). BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension. ACL — facebook/bart-base.
-3. Raffel, C., et al. (2020). Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer. JMLR — t5-small.
-4. Lin, C.-Y. (2004). ROUGE: A Package for Automatic Evaluation of Summaries. ACL Workshop.
+**9. Sources & References**
 5. Hugging Face transformers, datasets, and evaluate libraries — https://huggingface.co/docs.

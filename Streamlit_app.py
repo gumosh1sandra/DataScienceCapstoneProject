@@ -6,7 +6,7 @@ from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
 st.set_page_config(page_title="SmartSummary AI", page_icon="📄", layout="centered")
 
-# Replace with your uploaded Hugging Face model repository ID
+
 MODEL_ID = "Gumosh/smartsummary-bart-cnn"
 
 @st.cache_resource
